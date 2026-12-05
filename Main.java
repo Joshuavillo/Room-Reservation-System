@@ -1,16 +1,21 @@
+
 import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+
         Room[] rooms = {
                 new StandardRoom(101, 2, 1500, true),
                 new StandardRoom(102, 3, 1800, false),
-                new StandardRoom(103, 2, 1600, false),
+
                 new DeluxeRoom(201, 4, 2800, "Yes"),
-                new DeluxeRoom(202, 3, 2500, "Yes"),
-                new DeluxeRoom(203, 5, 3200, "Yes")
+                new DeluxeRoom(202, 3, 3200, "Yes"),
+
+                new vipRoom(301, 5, 5000, true, true, true),
+                new vipRoom(302, 6, 5500, true, true, true)
         };
+
         int choice;
 
         do {
@@ -63,5 +68,4 @@ public class Main {
                     + room.getStatus() + "  " + room.getRoomType());
         }
     }
-
 }
