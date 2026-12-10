@@ -1,4 +1,5 @@
 public class StandardRoom extends Room {
+
     private boolean hasBalcony;
 
     public StandardRoom(int roomNumber, int capacity, int ratePerNight, boolean hasBalcony) {
@@ -12,17 +13,12 @@ public class StandardRoom extends Room {
 
     @Override
     public double computeCost(int nights) {
-        if (hasBalcony == true) {
-            return getRatePerNight() + 50 * nights;
-        } else {
-            return getRatePerNight() * nights;
-        }
+        return getRatePerNight() * nights;
     }
 
     @Override
     public void displayRoomDetails() {
-        super.displayRoomDetails();
-        System.out.println("With Balcony: " + (hasBalcony ? "Yes" : "No"));
+        System.out.println("  " + getRoomNumber());
     }
 
 }
