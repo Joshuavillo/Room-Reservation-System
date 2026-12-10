@@ -10,19 +10,19 @@ public class DeluxeRoom extends Room {
         return hasBreakfast;
     }
 
-    public String setBreakfast() {
-        return hasBreakfast;
+    public void setBreakfast(String hasBreakfast) {
+        this.hasBreakfast = hasBreakfast;
     }
 
     @Override
     public double computeCost(int nights) {
-        return getRatePerNight() * nights;
+        return (double) getRatePerNight() * nights;
     }
 
     @Override
     public void displayRoomDetails() {
-        super.displayRoomDetails();
-        System.out.println("With Breakfast.");
+        System.out.println("  " + getRoomNumber() + ": "
+                + ("Yes".equalsIgnoreCase(hasBreakfast) ? "Breakfast included" : "No breakfast"));
     }
 
 }

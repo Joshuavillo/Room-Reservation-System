@@ -1,5 +1,5 @@
 public class vipRoom extends Room {
-    
+
     private boolean hasPrivatePool;
     private boolean hasKingSizeBed;
     private boolean hasLivingArea;
@@ -26,14 +26,27 @@ public class vipRoom extends Room {
 
     @Override
     public double computeCost(int nights) {
-        return getRatePerNight() * nights;
+        return (double) getRatePerNight() * nights;
     }
 
     @Override
     public void displayRoomDetails() {
-        super.displayRoomDetails();
-        System.out.println("Private Swimming Pool: " + (hasPrivatePool ? "Yes" : "No"));
-        System.out.println("King-Size Bed: " + (hasKingSizeBed ? "Yes" : "No"));
-        System.out.println("Separate Living Area: " + (hasLivingArea ? "Yes" : "No"));
+        String amenities = "";
+        if (hasPrivatePool) {
+            amenities += "pool, ";
+        }
+        if (hasKingSizeBed) {
+            amenities += "king-size bed, ";
+        }
+        if (hasLivingArea) {
+            amenities += "living area, ";
+        }
+
+        if (amenities.isEmpty()) {
+            System.out.println("  " + getRoomNumber() + ": No extra amenities");
+        } else {
+            System.out.println("  " + getRoomNumber() + ": "
+                    + amenities.substring(0, amenities.length() - 2) + " included");
+        }
     }
 }

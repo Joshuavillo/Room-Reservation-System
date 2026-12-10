@@ -5,8 +5,8 @@ public abstract class Room implements Reservable {
     private int capacity;
     private int ratePerNight;
     private String status;
+    private String guestName = "";
 
-    // Constructor
     public Room(int roomNumber, String roomType, int capacity, int ratePerNight, String status) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
@@ -15,7 +15,6 @@ public abstract class Room implements Reservable {
         this.status = status;
     }
 
-    // Getters
     public int getRoomNumber() {
         return roomNumber;
     }
@@ -36,12 +35,14 @@ public abstract class Room implements Reservable {
         return status;
     }
 
-    // Setter
-    public void setStatus(String status) {
-        this.status = status;
+    public String getGuestName() {
+        return guestName;
     }
 
-    // Reservation methods
+    public void setGuestName(String guestName) {
+        this.guestName = guestName;
+    }
+
     @Override
     public void reserve() {
         status = "Reserved";
@@ -51,16 +52,16 @@ public abstract class Room implements Reservable {
     @Override
     public void cancelReservation() {
         status = "Vacant";
+        guestName = "";
         System.out.println("Reservation for room " + roomNumber + " has been cancelled.");
     }
 
     public abstract double computeCost(int nights);
 
-    public void displayRoomDetails() {
-        System.out.println("Room Number: " + roomNumber);
-        System.out.println("Room Type: " + roomType);
-        System.out.println("Capacity: " + capacity);
-        System.out.println("Rate per Night: " + ratePerNight);
-        System.out.println("Status: " + status);
+    public void displayRoomRow() {
+        System.out.printf("%-10d %-15s %-10d %-15d %-12s %-20s%n",
+                roomNumber, roomType, capacity, ratePerNight, status, guestName);
     }
+
+    public abstract void displayRoomDetails();
 }
