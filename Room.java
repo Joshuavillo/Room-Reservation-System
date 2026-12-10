@@ -1,4 +1,5 @@
-public abstract class Room {
+
+public abstract class Room implements Reservable {
     private int roomNumber;
     private String roomType;
     private int capacity;
@@ -14,7 +15,7 @@ public abstract class Room {
         this.status = status;
     }
 
-    // getters
+    // Getters
     public int getRoomNumber() {
         return roomNumber;
     }
@@ -35,8 +36,22 @@ public abstract class Room {
         return status;
     }
 
+    // Setter
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    // Reservation methods
+    @Override
+    public void reserve() {
+        status = "Reserved";
+        System.out.println("Room " + roomNumber + " has been reserved.");
+    }
+
+    @Override
+    public void cancelReservation() {
+        status = "Vacant";
+        System.out.println("Reservation for room " + roomNumber + " has been cancelled.");
     }
 
     public abstract double computeCost(int nights);
@@ -48,5 +63,4 @@ public abstract class Room {
         System.out.println("Rate per Night: " + ratePerNight);
         System.out.println("Status: " + status);
     }
-
 }
